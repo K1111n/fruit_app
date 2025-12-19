@@ -1,4 +1,4 @@
-from django.http import JsonResponse
+from django.shortcuts import render
 
 def send_fruits(request):
     fruits = [
@@ -8,5 +8,5 @@ def send_fruits(request):
         {"name": "Traube", "weight": 5, "color": "grün"},
         {"name": "Erdbeere", "weight": 12, "color": "rot"}
     ]
-    
-    return JsonResponse(fruits, safe=False)
+
+    return render(request, 'fruit_app/fruitlist.html', {'fruits': fruits})

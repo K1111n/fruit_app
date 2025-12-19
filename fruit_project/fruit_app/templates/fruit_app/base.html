@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit App</title>
+    <link rel="stylesheet" href="{% static 'fruit_app/css/style.css' %}">
+</head>
+<body>
+    {% include 'fruit_app/header.html' %}
+
+    <main>
+        {% block content %}
+        {% endblock %}
+
+        {% block infos %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Fruit App</p>
+    </footer>
+</body>
+</html>
