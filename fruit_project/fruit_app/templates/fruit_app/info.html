@@ -1,0 +1,22 @@
+{% extends 'fruit_app/base.html' %}
+
+{% block infos %}
+<div class="info-section">
+    <h2>Wissenswertes über Früchte</h2>
+    <p>
+        Früchte sind ein wichtiger Bestandteil einer gesunden Ernährung. Sie enthalten viele Vitamine,
+        Mineralien und Ballaststoffe, die unser Körper braucht.
+    </p>
+    <p>
+        Besonders interessant: Die verschiedenen Farben von Früchten zeigen oft an, welche Nährstoffe
+        sie enthalten. Rote Früchte wie Äpfel und Erdbeeren sind reich an Antioxidantien, während
+        gelbe Früchte wie Bananen viel Kalium liefern.
+    </p>
+    <p>
+        In unserer Fruit App kannst du alle verfügbaren Früchte entdecken und bestellen!
+    </p>
+    <p>
+        <a href="{% url 'send_fruits' %}">Zurück zur Früchte-Liste</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,148 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Seite nicht gefunden</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 40px;
+        }
+
+        h1 {
+            font-size: 8em;
+            margin: 0;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.3);
+            animation: bounce 2s infinite;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            margin: 20px 0;
+        }
+
+        p {
+            font-size: 1.3em;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+
+        .emoji {
+            font-size: 5em;
+            margin: 20px 0;
+            animation: rotate 3s infinite;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:hover {
+            background-color: #45a049;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes rotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(-15deg);
+            }
+            75% {
+                transform: rotate(15deg);
+            }
+        }
+
+        .fruit-rain {
+            position: fixed;
+            font-size: 2em;
+            opacity: 0.3;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>404</h1>
+        <div class="emoji">🍎🍌🍊</div>
+        <h2>Oops! Diese Frucht gibt's nicht!</h2>
+        <p>
+            Die Seite, die du suchst, wurde leider nicht gefunden.
+            Vielleicht wurde sie schon aufgegessen?
+        </p>
+        <p>
+            Kehre zurück zur Fruit App und entdecke unsere leckeren Früchte!
+        </p>
+        <a href="/fruits/" class="btn">Zurück zur Fruit App</a>
+    </div>
+
+    <script>
+        // Erzeugt fallende Früchte im Hintergrund
+        const fruits = ['🍎', '🍌', '🍊', '🍇', '🍓', '🍉', '🍑', '🍒'];
+
+        function createFruit() {
+            const fruit = document.createElement('div');
+            fruit.className = 'fruit-rain';
+            fruit.textContent = fruits[Math.floor(Math.random() * fruits.length)];
+            fruit.style.left = Math.random() * 100 + '%';
+            fruit.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            fruit.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(fruit);
+
+            setTimeout(() => {
+                fruit.remove();
+            }, 8000);
+        }
+
+        // Erstelle alle 500ms eine neue Frucht
+        setInterval(createFruit, 500);
+    </script>
+</body>
+</html>

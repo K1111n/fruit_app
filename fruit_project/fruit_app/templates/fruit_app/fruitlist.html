@@ -1,14 +1,38 @@
 {% extends 'fruit_app/base.html' %}
+{% load static %}
 
 {% block content %}
 <h2>Unsere Früchte</h2>
+
+<h3>Bestellt</h3>
 <ul>
     {% for fruit in fruits %}
-    <li>
-        <strong>{{ fruit.name }}</strong> -
-        Farbe: {{ fruit.color }},
-        Gewicht: {{ fruit.weight }}g
-    </li>
+        {% if fruit.is_ordered %}
+        <li>
+            <img src="{% static fruit.img %}" alt="{{ fruit.name }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; margin-right: 15px; vertical-align: middle;">
+            <strong>{{ fruit.name }}</strong> -
+            Farbe: {{ fruit.color }},
+            Gewicht: {{ fruit.weight }}g
+        </li>
+        {% endif %}
     {% endfor %}
 </ul>
+
+<h3>Nicht bestellt</h3>
+<ul>
+    {% for fruit in fruits %}
+        {% if not fruit.is_ordered %}
+        <li>
+            <img src="{% static fruit.img %}" alt="{{ fruit.name }}" style="width: 100px; height: 100px; object-fit: cover; border-radius: 8px; margin-right: 15px; vertical-align: middle;">
+            <strong>{{ fruit.name }}</strong> -
+            Farbe: {{ fruit.color }},
+            Gewicht: {{ fruit.weight }}g
+        </li>
+        {% endif %}
+    {% endfor %}
+</ul>
+
+<p>
+    <a href="{% url 'info' %}">Mehr Informationen über Früchte</a>
+</p>
 {% endblock %}
